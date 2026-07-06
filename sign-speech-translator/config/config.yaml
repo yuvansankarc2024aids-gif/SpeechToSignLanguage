@@ -1,0 +1,33 @@
+# Sign-Speech Translator runtime configuration
+
+sign_to_speech:
+  camera_index: 0
+  frame_width: 640
+  frame_height: 480
+  min_detection_confidence: 0.7
+  min_tracking_confidence: 0.5
+  model_path: "models/gesture_classifier.pkl"
+  label_map_path: "src/sign_speech_translator/data/label_map.json"
+  prediction_confidence_threshold: 0.75
+  # Number of consecutive stable frames required before a gesture is spoken,
+  # to avoid speaking out transient/noisy predictions.
+  stable_frames_required: 8
+  tts:
+    engine: "pyttsx3"     # pyttsx3 (offline) or gtts (online)
+    rate: 165
+    volume: 1.0
+    voice_id: null        # null = system default
+
+speech_to_sign:
+  microphone_index: null  # null = system default
+  language: "en-US"
+  energy_threshold: 300
+  pause_threshold: 0.8
+  sign_assets_dir: "data/sign_assets"
+  sign_mapping_path: "src/sign_speech_translator/data/sign_mapping.json"
+  playback_fps: 12
+  unknown_word_behavior: "spell"  # "spell" (letter-by-letter) or "skip"
+
+logging:
+  level: "INFO"
+  log_file: "logs/app.log"
